@@ -1,0 +1,5 @@
+alerts:
+  email:
+    enabled: true
+    sender: "lect.saurav@gmail.com"
+    receiver: "smithaxin@gmail.com"

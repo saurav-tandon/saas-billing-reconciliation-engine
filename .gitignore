@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environment
+venv/
+
+# IDE
+.idea/
+
+# Logs & Generated Outputs
+logs/
+outputs/
+*.log
+
+# Environment files
+.env
+
+# Power BI / Documents
+*.pbix
+*.docx
