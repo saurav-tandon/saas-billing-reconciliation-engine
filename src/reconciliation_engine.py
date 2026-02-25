@@ -79,19 +79,20 @@ def resolve_cb_credit_note_amount(row):
 # =====================
 
 def run_reconciliation(config=None):
+    BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    DATA_DIR = os.path.join(BASE_DIR, "sample_data")
 
-    XERO_FILE = os.path.join(BASE_DIR, "xero_export.xlsx")
+    XERO_FILE = os.path.join(DATA_DIR, "xero_export.xlsx")
 
     CB_FILES = {
         "Entity_A": {
-            "invoice": os.path.join(BASE_DIR, "cb_entity_a_invoices.csv"),
-            "credit_note": os.path.join(BASE_DIR, "cb_entity_a_credit_notes.csv"),
+            "invoice": os.path.join(DATA_DIR, "cb_entity_a_invoices.csv"),
+            "credit_note": os.path.join(DATA_DIR, "cb_entity_a_credit_notes.csv"),
         },
         "Entity_B": {
-            "invoice": os.path.join(BASE_DIR, "cb_entity_b_invoices.csv"),
-            "credit_note": os.path.join(BASE_DIR, "cb_entity_b_credit_notes.csv"),
+            "invoice": os.path.join(DATA_DIR, "cb_entity_b_invoices.csv"),
+            "credit_note": os.path.join(DATA_DIR, "cb_entity_b_credit_notes.csv"),
         },
     }
 
