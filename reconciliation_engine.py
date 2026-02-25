@@ -16,11 +16,10 @@ def classify_doc_type(source):
 
 def classify_entity_from_contact(contact):
     c = str(contact).lower()
-    mention_keywords = [
-        "systeme", "mention", "stadthaus", "mess", "verlag", "institut"
-    ]
-    if any(k in c for k in mention_keywords):
-        return "Mention"
+
+    if "entity_b" in c:
+        return "Entity_B"
+
     return None
 
 
@@ -34,17 +33,19 @@ def resolve_invoice_entity(df):
         .tolist()
     )
 
-    if any(a.startswith("mention") for a in accounts):
-        return "Mention"
-    if any(a.startswith("ventes") for a in accounts):
-        return "Agorapulse"
+    if any(a.startswith("entity_b") for a in accounts):
+        return "Entity_B"
+
+    if any(a.startswith("entity_a") for a in accounts):
+        return "Entity_A"
 
     contacts = df["Contact"].dropna().astype(str).tolist()
+
     for c in contacts:
         if classify_entity_from_contact(c):
-            return "Mention"
+            return "Entity_B"
 
-    return "Agorapulse"
+    return "Entity_A"
 
 
 # ---------- AMOUNT RESOLVERS (FINAL & CORRECT) ----------
@@ -84,13 +85,13 @@ def run_reconciliation(config=None):
     XERO_FILE = os.path.join(BASE_DIR, "xero_export.xlsx")
 
     CB_FILES = {
-        "Agorapulse": {
-            "invoice": os.path.join(BASE_DIR, "cb_ap_invoices.csv"),
-            "credit_note": os.path.join(BASE_DIR, "cb_ap_credit_notes.csv"),
+        "Entity_A": {
+            "invoice": os.path.join(BASE_DIR, "cb_entity_a_invoices.csv"),
+            "credit_note": os.path.join(BASE_DIR, "cb_entity_a_credit_notes.csv"),
         },
-        "Mention": {
-            "invoice": os.path.join(BASE_DIR, "cb_mention_invoices.csv"),
-            "credit_note": os.path.join(BASE_DIR, "cb_mention_credit_notes.csv"),
+        "Entity_B": {
+            "invoice": os.path.join(BASE_DIR, "cb_entity_b_invoices.csv"),
+            "credit_note": os.path.join(BASE_DIR, "cb_entity_b_credit_notes.csv"),
         },
     }
 
@@ -114,8 +115,8 @@ def run_reconciliation(config=None):
 
     xero = xero[
         xero["doc_type"].isin(["invoice", "credit_note"]) &
-        xero["entity"].isin(["Agorapulse", "Mention"])
-    ]
+        xero["entity"].isin(["Entity_A", "Entity_B"])
+        ]
 
     # ---------------------
     # DISCARD ZERO / NO-IMPACT XERO DOCS

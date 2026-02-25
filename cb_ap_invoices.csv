@@ -1,4 +1,0 @@
-Invoice Number,Customer Name,Invoice Date,Due Date,Currency,Payments,Amount Due,Discount %
-INV-001,Acme Corp,2026-01-05,2026-02-05,USD,1000,0,0
-INV-002,Beta Ltd,2026-01-07,2026-02-07,USD,500,500,0
-INV-999,Missing Client,2026-01-09,2026-02-09,USD,300,0,0
