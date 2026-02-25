@@ -5,20 +5,21 @@
 This project is a production-style reconciliation engine built in Python
 to automate invoice and credit note validation between:
 
--   Accounting exports (Xero-style data)
--   Subscription billing exports (Chargebee-style data)
+-   Accounting system exports (Excel format)
+-   Subscription billing exports (CSV format)
 
-The goal is to eliminate manual reconciliation work and reduce month-end
-financial risk by automatically identifying mismatches and exceptions.
+The engine performs bidirectional reconciliation and generates
+structured exception reports, reducing manual reconciliation effort and
+improving financial control reliability.
 
 ------------------------------------------------------------------------
 
 ## Business Problem
 
-Finance and Revenue Operations teams often reconcile:
+Finance and Revenue Operations teams frequently reconcile:
 
--   Subscription billing invoices (Chargebee)
--   Accounting system records (Xero)
+-   Subscription billing data
+-   Accounting system records
 
 Manual reconciliation is:
 
@@ -34,15 +35,17 @@ only.
 
 ## Core Capabilities
 
-✔ Bidirectional reconciliation (Chargebee → Xero and Xero → Chargebee)\
-✔ Invoice and credit note classification\
-✔ Multi-entity handling (Agorapulse / Mention structure example)\
-✔ Zero-value document filtering\
-✔ Discount filtering logic\
-✔ Exception detection and structured reporting\
-✔ Automated CSV output reports\
-✔ Logging and run metadata tracking\
-✔ Alert stubs ready for Slack / Email / n8n integration
+-   Bidirectional reconciliation (Billing → Accounting and Accounting →
+    Billing)
+-   Invoice and credit note classification
+-   Multi-entity handling (Entity_A / Entity_B example structure)
+-   Zero-value document filtering
+-   Discount filtering logic
+-   Exception detection with structured reporting
+-   Automated CSV output reports
+-   Structured logging
+-   Run metadata tracking
+-   Alert framework stubs (ready for Slack / Email / workflow tools)
 
 ------------------------------------------------------------------------
 
@@ -50,7 +53,7 @@ only.
 
 -   Python 3.13
 -   Pandas
--   CSV & Excel ingestion
+-   Excel ingestion (openpyxl)
 -   Modular architecture
 -   Structured logging
 
@@ -58,22 +61,31 @@ only.
 
 ## Project Structure
 
-reconciliation-engine-public/ │ ├── main.py ├── reconciliation_engine.py
-├── xero_export.xlsx ├── cb_ap_invoices.csv ├── cb_ap_credit_notes.csv
-├── cb_mention_invoices.csv ├── cb_mention_credit_notes.csv │ ├──
-config/ ├── logs/ (generated at runtime) ├── outputs/ (generated at
-runtime) └── README.md
+reconciliation-engine-public/
+
+-   main.py
+-   reconciliation_engine.py
+-   xero_export.xlsx
+-   cb_entity_a\_invoices.csv
+-   cb_entity_a\_credit_notes.csv
+-   cb_entity_b\_invoices.csv
+-   cb_entity_b\_credit_notes.csv
+
+Generated at runtime:
+
+-   logs/
+-   outputs/
 
 ------------------------------------------------------------------------
 
 ## How It Works
 
-1.  Loads Xero export (Excel)
-2.  Classifies document type (invoice / credit note)
-3.  Resolves entity from account & contact logic
-4.  Filters zero-value and non-impact invoices
-5.  Loads Chargebee exports (per entity)
-6.  Performs bidirectional ID comparison
+1.  Loads accounting export (Excel).
+2.  Classifies document type (invoice / credit note).
+3.  Resolves entity from Account and Contact logic.
+4.  Filters zero-value and non-impact documents.
+5.  Loads billing exports per entity.
+6.  Performs bidirectional invoice ID comparison.
 7.  Generates:
     -   Missing invoices report
     -   Excluded zero-value report
@@ -84,28 +96,28 @@ runtime) └── README.md
 
 ## How To Run
 
-1.  Install dependencies
+1.  Install dependencies:
 
-pip install pandas openpyxl
+    pip install -r requirements.txt
 
-2.  Place required input files in project root:
+2.  Ensure required input files exist in project root:
 
--   xero_export.xlsx
--   cb_ap_invoices.csv
--   cb_ap_credit_notes.csv
--   cb_mention_invoices.csv
--   cb_mention_credit_notes.csv
+    -   xero_export.xlsx
+    -   cb_entity_a\_invoices.csv
+    -   cb_entity_a\_credit_notes.csv
+    -   cb_entity_b\_invoices.csv
+    -   cb_entity_b\_credit_notes.csv
 
 3.  Execute:
 
-python main.py
+    python main.py
 
 ------------------------------------------------------------------------
 
 ## Output Files
 
-After successful execution, the following files are generated inside
-/outputs:
+After successful execution, the following files are generated in the
+`outputs` directory:
 
 -   missing_invoices.csv
 -   excluded_zero_value.csv
@@ -130,12 +142,13 @@ Run completed with status: success
 -   Designed for future API integration
 -   Alert framework ready for production monitoring tools
 -   Easily extendable for additional entities or billing platforms
+-   Structured output enables dashboard integration
 
 ------------------------------------------------------------------------
 
 ## Portfolio Positioning
 
-This project demonstrates practical automation skills for:
+This project demonstrates automation capability in:
 
 -   SaaS Revenue Operations
 -   Finance Controls
@@ -154,8 +167,9 @@ It reflects real-world financial complexity including:
 
 ## Future Enhancements
 
--   Direct API integration (Xero / Chargebee)
+-   Direct API integration (accounting / billing platforms)
 -   Slack alert integration
--   Scheduled execution (n8n / cron)
--   Dashboard layer (Power BI / Streamlit)
+-   Scheduled execution (cron / workflow automation tools)
+-   Dashboard layer (Streamlit / BI integration)
 -   Database-backed storage
+-   Automated exception summaries
